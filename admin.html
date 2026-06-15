@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NeoAtendimento — Painel Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="admin.css" rel="stylesheet"/>
+<script type="module" src="admin.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">Neo<em>Atendimento</em> — <span style="color:var(--gray-400);font-weight:400;font-size:15px">Painel Admin</span></div>
+  <div class="live-badge"><span class="live-dot"></span> Dados em tempo real · Firebase</div>
+</header>
+
+<div class="main">
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-card-label">Total de visitas</div>
+      <div class="stat-card-value" id="c-visitas">—</div>
+      <div class="stat-card-sub">ao vivo · Firestore</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">Downloads</div>
+      <div class="stat-card-value" id="c-downloads">—</div>
+      <div class="stat-card-sub">extensão + mobile</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">Feedbacks</div>
+      <div class="stat-card-value" id="c-feedbacks">—</div>
+      <div class="stat-card-sub">avaliações recebidas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">Nota média</div>
+      <div class="stat-card-value" id="c-media">—</div>
+      <div class="stat-card-sub">de 5 estrelas</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span>📊</span> Distribuição de notas</div>
+      <div id="grafico-notas">
+        <p style="color:var(--gray-400);font-size:13px">Carregando...</p>
+      </div>
+    </div>
+    <div class="card" style="overflow-y:auto;max-height:380px;">
+      <div class="card-title"><span>💬</span> Feedbacks recentes</div>
+      <div id="fb-admin-lista">
+        <p style="color:var(--gray-400);font-size:13px">Carregando...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📋</span> Histórico de downloads (últimos 20)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Plataforma</th>
+            <th>Navegador</th>
+            <th>Data/Hora</th>
+          </tr>
+        </thead>
+        <tbody id="hist-lista">
+          <tr><td colspan="4" style="text-align:center;color:var(--gray-400);padding:24px">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

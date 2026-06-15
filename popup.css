@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0D1117;
+  color: #C9D1D9;
+  width: 320px;
+  min-height: 400px;
+}
+
+.header {
+  background: linear-gradient(135deg, #161B22, #1E3A5F);
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(37, 99, 235, .3);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #F0F6FF;
+}
+
+.logo-text em {
+  color: #3B82F6;
+  font-style: normal;
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: #8B949E;
+  margin-top: 2px;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #161B22;
+  border-bottom: 1px solid #21262D;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #374151;
+  margin-right: 8px;
+  transition: background .3s;
+  display: inline-block;
+}
+
+.status-dot.ativo {
+  background: #22C55E;
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, .4)
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0)
+  }
+}
+
+.status-text {
+  font-size: 12px;
+  color: #8B949E;
+  display: flex;
+  align-items: center;
+}
+
+.status-text.ativo {
+  color: #22C55E;
+}
+
+.toggle-section {
+  padding: 16px;
+}
+
+.btn-toggle {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all .2s;
+}
+
+.btn-toggle.desativo {
+  background: #2563EB;
+  color: #fff;
+}
+
+.btn-toggle.desativo:hover {
+  background: #3B82F6;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, .4);
+}
+
+.btn-toggle.ativo {
+  background: #1A2535;
+  color: #60A5FA;
+  border: 1px solid rgba(37, 99, 235, .4);
+}
+
+.btn-toggle.ativo:hover {
+  background: #21262D;
+}
+
+.actions {
+  padding: 0 16px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-action {
+  padding: 12px 8px;
+  border-radius: 10px;
+  border: 1px solid #30363D;
+  background: #161B22;
+  color: #C9D1D9;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all .2s;
+}
+
+.btn-action:hover {
+  border-color: #2563EB;
+  background: rgba(37, 99, 235, .08);
+  color: #60A5FA;
+}
+
+.btn-action span:first-child {
+  font-size: 20px;
+}
+
+.shortcuts {
+  margin: 0 16px 16px;
+  background: #161B22;
+  border: 1px solid #21262D;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.shortcuts-title {
+  font-size: 11px;
+  color: #8B949E;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+
+.shortcut-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.shortcut-row:not(:last-child) {
+  border-bottom: 1px solid #21262D;
+}
+
+.shortcut-label {
+  font-size: 12px;
+  color: #C9D1D9;
+}
+
+.shortcut-key {
+  font-size: 10px;
+  color: #60A5FA;
+  background: rgba(37, 99, 235, .12);
+  border: 1px solid rgba(37, 99, 235, .25);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.chave-ok {
+  margin: 0 16px 16px;
+  background: rgba(34, 197, 94, .1);
+  border: 1px solid rgba(34, 197, 94, .3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #22C55E;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.popup-footer {
+  padding: 10px 16px;
+  border-top: 1px solid #21262D;
+  text-align: center;
+  font-size: 10px;
+  color: #30363D;
+}

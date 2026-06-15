@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>NeoAtendimento</title>
+  <link href="popup.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <div class="header">
+    <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="12" r="5" fill="#3B82F6" />
+      <rect x="8" y="25" width="64" height="46" rx="18" fill="none" stroke="#3B82F6" stroke-width="5" />
+      <circle cx="27" cy="46" r="9" fill="#3B82F6" />
+      <circle cx="53" cy="46" r="9" fill="#3B82F6" />
+      <rect x="2" y="44" width="12" height="8" rx="4" fill="#3B82F6" />
+      <rect x="66" y="44" width="12" height="8" rx="4" fill="#3B82F6" />
+    </svg>
+    <div>
+      <div class="logo-text">Neo<em>Atendimento</em></div>
+      <div class="logo-sub">Assistente de acessibilidade com IA</div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-text" id="status-text">
+      <span class="status-dot" id="status-dot"></span>
+      Assistente desativado
+    </div>
+    <span style="font-size:10px;color:#30363D">v1.0.0</span>
+  </div>
+
+  <div class="toggle-section">
+    <button class="btn-toggle desativo" id="btn-toggle">
+      <span>🤖</span> Ativar NeoAtendimento
+    </button>
+  </div>
+
+  <div class="actions">
+    <button class="btn-action" id="btn-resumir">
+      <span>📄</span><span>Resumir página</span>
+    </button>
+    <button class="btn-action" id="btn-descrever">
+      <span>🖼️</span><span>Ver imagens</span>
+    </button>
+  </div>
+
+  <div class="shortcuts">
+    <div class="shortcuts-title">Atalhos de teclado</div>
+    <div class="shortcut-row">
+      <span class="shortcut-label">Ativar/desativar</span>
+      <span class="shortcut-key">Alt+Shift+A</span>
+    </div>
+    <div class="shortcut-row">
+      <span class="shortcut-label">Resumir página</span>
+      <span class="shortcut-key">Alt+Shift+R</span>
+    </div>
+    <div class="shortcut-row">
+      <span class="shortcut-label">Descrever imagens</span>
+      <span class="shortcut-key">Alt+Shift+D</span>
+    </div>
+  </div>
+
+
+  <div class="popup-footer">TCC · NeoAtendimento · Gemini AI + Firebase</div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

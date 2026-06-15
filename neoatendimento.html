@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoAtendimento — IA para Acessibilidade Visual</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+
+
+
+
+  <link href="styleneo.css" rel="stylesheet" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="toast" id="toast"></div>
+
+
+  <nav>
+    <div class="nav-logo">
+      <svg width="32" height="32" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="12" r="5" fill="#3B82F6" />
+        <rect x="8" y="25" width="64" height="46" rx="18" fill="none" stroke="#3B82F6" stroke-width="5" />
+        <circle cx="27" cy="46" r="9" fill="#3B82F6" />
+        <circle cx="53" cy="46" r="9" fill="#3B82F6" />
+        <rect x="2" y="44" width="12" height="8" rx="4" fill="#3B82F6" />
+        <rect x="66" y="44" width="12" height="8" rx="4" fill="#3B82F6" />
+      </svg>
+      <span>Neo<em>Atendimento</em></span>
+    </div>
+    <ul>
+      <li><a href="#funcionalidades">Funcionalidades</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#download" class="nav-cta">Baixar agora</a></li>
+    </ul>
+  </nav>
+
+
+  <section class="hero">
+    <div class="signal-waves">
+      <div class="wave"></div>
+      <div class="wave"></div>
+      <div class="wave"></div>
+    </div>
+    <div class="robot-hero">
+      <div class="orbit-ring"></div>
+      <svg viewBox="0 0 80 80" fill="none">
+        <line x1="40" y1="4" x2="40" y2="16" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" />
+        <circle cx="40" cy="4" r="4" fill="#3B82F6" />
+        <rect x="10" y="16" width="60" height="44" rx="16" fill="#1E3A5F" stroke="#3B82F6" stroke-width="3" />
+        <circle cx="28" cy="38" r="9" fill="#3B82F6" />
+        <circle cx="26" cy="36" r="3" fill="#60A5FA" />
+        <circle cx="52" cy="38" r="9" fill="#3B82F6" />
+        <circle cx="50" cy="36" r="3" fill="#60A5FA" />
+        <rect x="2" y="34" width="10" height="12" rx="5" fill="#1E3A5F" stroke="#3B82F6" stroke-width="2.5" />
+        <rect x="68" y="34" width="10" height="12" rx="5" fill="#1E3A5F" stroke="#3B82F6" stroke-width="2.5" />
+      </svg>
+    </div>
+    <div class="hero-badge">Tecnologia de acessibilidade com IA</div>
+    <h1>Veja o mundo com<br /><span>inteligência artificial</span></h1>
+    <p class="hero-sub">NeoAtendimento é um assistente de IA para autonomia e inclusão digital de pessoas com
+      deficiência visual — na web e no celular.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary"
+        onclick="registrarDownload('hero-cta'); document.getElementById('download').scrollIntoView({behavior:'smooth'})">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Baixar extensão
+      </button>
+      <a href="#como-funciona" class="btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+        </svg>
+        Como funciona
+      </a>
+    </div>
+
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number" id="stat-visitas">—</div>
+        <div class="stat-label">Visitas ao site</div>
+        <div class="stat-live">ao vivo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="stat-downloads">—</div>
+        <div class="stat-label">Downloads realizados</div>
+        <div class="stat-live">ao vivo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="stat-feedbacks">—</div>
+        <div class="stat-label">Avaliações recebidas</div>
+        <div class="stat-live">ao vivo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">WCAG <span>2.1</span></div>
+        <div class="stat-label">Padrão de acessibilidade</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="features" id="funcionalidades">
+    <div class="features-header reveal">
+      <div class="section-label">Funcionalidades</div>
+      <h2 class="section-title">Tudo para navegar<br />com autonomia real</h2>
+      <p class="section-sub">Cada recurso foi pensado para garantir independência no dia a dia digital.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">👁️</div>
+        <div class="feature-title">Descrição de imagens</div>
+        <p class="feature-desc">Descreve qualquer imagem na web com precisão — fotos, gráficos, documentos e capturas de
+          tela.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎤</div>
+        <div class="feature-title">Controle por voz</div>
+        <p class="feature-desc">Navegue, clique e preencha formulários usando apenas comandos de voz em português
+          natural.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📄</div>
+        <div class="feature-title">Leitura inteligente</div>
+        <p class="feature-desc">Resume páginas, PDFs e e-mails com priorização inteligente do conteúdo mais relevante.
+        </p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📸</div>
+        <div class="feature-title">Câmera em tempo real</div>
+        <p class="feature-desc">No mobile, descreve o ambiente, lê textos físicos via OCR e identifica objetos e
+          pessoas.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🗺️</div>
+        <div class="feature-title">Navegação GPS</div>
+        <p class="feature-desc">Orientação por voz em tempo real com pontos de interesse, cruzamentos e semáforos.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🚨</div>
+        <div class="feature-title">Modo emergência</div>
+        <p class="feature-desc">SOS por voz ou gesto. Envia localização e aciona contatos de emergência automaticamente.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="how" id="como-funciona">
+    <div class="how-inner">
+      <div class="reveal" style="margin-bottom:72px;">
+        <div class="section-label">Como funciona</div>
+        <h2 class="section-title">Simples de usar,<br />poderoso por dentro</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <div class="step-title">Instale</div>
+          <p class="step-desc">Baixe a extensão no seu navegador ou o app no smartphone em segundos.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <div class="step-title">Ative</div>
+          <p class="step-desc">Use Alt+Shift+A ou diga "NeoAtendimento" para ativar o assistente.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <div class="step-title">Navegue</div>
+          <p class="step-desc">Dê comandos em linguagem natural. O assistente interpreta e age em tempo real.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">4</div>
+          <div class="step-title">Evolua</div>
+          <p class="step-desc">O NeoAtendimento aprende suas preferências e se adapta à sua rotina.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="download-section" id="download">
+    <div class="reveal">
+      <div class="section-label">Download</div>
+      <h2 class="section-title">Escolha sua plataforma</h2>
+      <p class="section-sub">Disponível como extensão de navegador e aplicativo mobile.</p>
+    </div>
+    <div class="download-grid">
+      <div class="download-card featured reveal">
+        <div class="download-platform">
+          <div class="platform-icon">🖥️</div>
+          <div>
+            <div class="platform-name">Extensão Web</div>
+            <div class="platform-sub">Chrome · Edge · Firefox</div>
+          </div>
+        </div>
+        <p class="download-desc">Acessibilidade completa na navegação web com descrição de imagens, leitura de páginas e
+          controle total por voz.</p>
+        <ul class="download-list">
+          <li>Atalhos de teclado configuráveis</li>
+          <li>Compatível com NVDA, JAWS e VoiceOver</li>
+          <li>Suporte a ARIA e WCAG 2.1</li>
+          <li>Modo de leitura profunda</li>
+        </ul>
+        <button class="btn-download" onclick="registrarDownload('extensao-web')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Baixar extensão
+        </button>
+      </div>
+      <div class="download-card reveal">
+        <div class="download-platform">
+          <div class="platform-icon">📱</div>
+          <div>
+            <div class="platform-name">App Mobile</div>
+            <div class="platform-sub">Android · iOS</div>
+          </div>
+        </div>
+        <p class="download-desc">Assistente de IA para o dia a dia com câmera inteligente, GPS por voz e modo
+          emergência.</p>
+        <ul class="download-list">
+          <li>Câmera e OCR em tempo real</li>
+          <li>Navegação GPS com voz</li>
+          <li>Modo SOS de emergência</li>
+          <li>Identificação de remédios</li>
+        </ul>
+        <button class="btn-download btn-download-outline" onclick="registrarDownload('app-mobile')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+          Em breve no mobile
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="feedback-section" id="avaliacoes">
+    <div class="feedback-inner">
+      <div class="reveal">
+        <div class="section-label">Avaliações</div>
+        <h2 class="section-title">O que dizem os usuários</h2>
+        <p class="section-sub">Feedbacks reais salvos no Firebase em tempo real.</p>
+      </div>
+      <div class="feedback-grid">
+
+        <div class="reveal">
+          <h3
+            style="font-family:'Syne',sans-serif;font-size:20px;color:var(--white);margin-bottom:24px;font-weight:700;">
+            Deixe sua avaliação</h3>
+          <div class="form-group">
+            <label class="form-label">Seu nome (opcional)</label>
+            <input class="form-input" id="fb-nome" type="text" placeholder="Ex: João Silva" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nota</label>
+            <div class="stars-row">
+              <span class="star" data-val="1" onclick="selectStar(1)">★</span>
+              <span class="star" data-val="2" onclick="selectStar(2)">★</span>
+              <span class="star" data-val="3" onclick="selectStar(3)">★</span>
+              <span class="star" data-val="4" onclick="selectStar(4)">★</span>
+              <span class="star" data-val="5" onclick="selectStar(5)">★</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sua mensagem</label>
+            <textarea class="form-input form-textarea" id="fb-msg"
+              placeholder="Conta sua experiência com o NeoAtendimento..."></textarea>
+          </div>
+          <button class="btn-feedback" id="btn-feedback" onclick="salvarFeedback()">Enviar avaliação</button>
+        </div>
+
+        <div class="reveal">
+          <h3
+            style="font-family:'Syne',sans-serif;font-size:20px;color:var(--white);margin-bottom:24px;font-weight:700;">
+            Avaliações recentes</h3>
+          <div id="feedbacks-lista">
+            <p style="color:var(--gray-400);text-align:center;padding:32px 0;">Carregando avaliações...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-logo">
+      <svg width="28" height="28" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="12" r="5" fill="#3B82F6" />
+        <rect x="8" y="25" width="64" height="46" rx="18" fill="none" stroke="#3B82F6" stroke-width="5" />
+        <circle cx="27" cy="46" r="9" fill="#3B82F6" />
+        <circle cx="53" cy="46" r="9" fill="#3B82F6" />
+        <rect x="2" y="44" width="12" height="8" rx="4" fill="#3B82F6" />
+        <rect x="66" y="44" width="12" height="8" rx="4" fill="#3B82F6" />
+      </svg>
+      Neo<em>Atendimento</em>
+    </div>
+    <div class="footer-info">Assistente de IA para acessibilidade visual<br /><span
+        style="color:#3B82F6">neoatendimento.com.br</span></div>
+    <div class="footer-tcc">Trabalho de Conclusão de Curso (TCC)<br />Desenvolvido com foco em inclusão
+      digital<br /><span style="color:#3B82F6">© 2025 NeoAtendimento</span></div>
+  </footer>
+
+  <script src="neo.js"></script>
+</body>
+
+</html>

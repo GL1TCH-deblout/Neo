@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "NeoAtendimento",
+  "version": "1.0.0",
+  "description": "Assistente de IA para acessibilidade de deficientes visuais — descreve imagens, resume páginas, interpreta formulários e responde por voz.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "<all_urls>",
+    "https://*.googleapis.com/*",
+    "https://*.firebaseio.com/*",
+    "https://*.firestore.googleapis.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NeoAtendimento"
+  },
+
+  "commands": {
+    "ativar-assistente": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Ativar/desativar NeoAtendimento"
+    },
+    "resumir-pagina": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Resumir página atual"
+    },
+    "descrever-imagens": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Descrever imagens da página"
+    }
+  }
+}
